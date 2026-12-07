@@ -11,6 +11,8 @@ C09,gemini_flash,civilian,civilian,0.98,Яркая коммерческая ок
 C10,gemini_flash,civilian,civilian,0.99,Пожарный самолёт компании Coulson Aviation относится к гражданской специальной авиации.,ok,1.91,1213.0,40.0,gemini-3.6-flash,google,2026-11-23T03:29:20+00:00
 C11,gemini_flash,civilian,civilian,0.99,Самолет Ил-76 принадлежит гражданской грузовой авиакомпании Volga-Dnepr.,ok,2.04,1229.0,46.0,gemini-3.6-flash,google,2026-11-23T14:47:50+00:00
 C12,gemini_flash,civilian,civilian,0.98,"Гражданская раскраска Beechcraft King Air, с регистрацией и логотипом частного/делового самолёта.",ok,2.78,1241.0,55.0,gemini-3.6-flash,google,2026-11-23T14:48:00+00:00
+C13,gemini_flash,civilian,civilian,0.99,Гражданский противопожарный вертолёт Sikorsky S-64 Air-Crane компании Erickson.,ok,9.47,1229.0,47.0,gemini-3.6-flash,google,2026-12-07T17:15:13+00:00
+C14,gemini_flash,civilian,civilian,0.98,Грузовой самолёт с ливреей гражданской авиакомпании Atlantic Airlines Cargo,ok,7.08,1256.0,40.0,gemini-3.6-flash,google,2026-12-07T17:16:19+00:00
 M01,gemini_flash,military,military,1.0,Истребитель F-16 Fighting Falcon с камуфляжной окраской и внешним вооружением.,ok,1.96,1229.0,48.0,gemini-3.6-flash,google,2026-11-23T00:04:29+00:00
 M02,gemini_flash,military,military,1.0,Истребитель Су-27/30 ВВС России с опознавательными знаками и узлами подвески вооружения.,ok,3.31,1229.0,53.0,gemini-3.6-flash,google,2026-11-23T00:05:23+00:00
 M03,gemini_flash,military,military,1.0,"На фото ударный вертолёт AH-64 Apache, предназначенный для боевых задач.",ok,16.44,1229.0,44.0,gemini-3.6-flash,google,2026-11-23T00:05:49+00:00
@@ -24,6 +26,9 @@ M10,gemini_flash,military,military,0.95,"На киле флаг РФ, борт �
 M11,gemini_flash,military,military,0.99,"Это Boeing VC-25 (Air Force One), бортовой номер 29000 ВВС США.",ok,6.75,1256.0,49.0,gemini-3.6-flash,google,2026-11-23T00:07:58+00:00
 M12,gemini_flash,military,military,0.98,"Устаревшая военная окраска, опознавательные знаки ВВС Камбоджи и пилоны для подвески вооружения.",ok,10.63,1229.0,55.0,gemini-3.6-flash,google,2026-11-23T00:08:21+00:00
 M13,gemini_flash,military,military,0.99,Изображён боевой беспилотный летательный аппарат (MQ-9 Reaper) с подвешенным вооружением.,ok,5.65,1241.0,51.0,gemini-3.6-flash,google,2026-11-23T00:08:37+00:00
+M14,gemini_flash,military,military,0.98,Самолет C-12 Huron с военным номером 30497 и флагом США.,ok,3.43,1229.0,43.0,gemini-3.6-flash,google,2026-12-07T17:12:14+00:00
+M15,gemini_flash,military,military,1.0,Беспилотный летательный аппарат RQ-4 Global Hawk ВВС США (U.S. AIR FORCE).,ok,20.41,1251.0,47.0,gemini-3.6-flash,google,2026-12-07T17:13:34+00:00
+M16,gemini_flash,military,military,0.98,Самолет C-32B USAF (бортовой 09001) используется ВВС США для специальных военных задач.,ok,6.98,1229.0,52.0,gemini-3.6-flash,google,2026-12-07T17:14:23+00:00
 C01,gemini_lite,civilian,civilian,1.0,Самолёт принадлежит гражданской авиакомпании United Airlines.,ok,4.49,1229.0,37.0,gemini-3.5-flash-lite,google,2026-11-23T00:08:57+00:00
 C02,gemini_lite,civilian,civilian,1.0,Это гражданский пассажирский авиалайнер компании United Airlines.,ok,5.19,1249.0,33.0,gemini-3.5-flash-lite,google,2026-11-23T00:09:20+00:00
 C03,gemini_lite,civilian,civilian,0.99,Это лёгкий одномоторный гражданский самолёт Cessna с регистрационным знаком VH-YOP.,ok,3.32,1249.0,48.0,gemini-3.5-flash-lite,google,2026-11-23T00:09:38+00:00
@@ -36,6 +41,8 @@ C09,gemini_lite,civilian,civilian,0.95,Яркая гражданская рас�
 C10,gemini_lite,civilian,civilian,0.99,"Это пожарный самолет компании Coulson Aviation, модифицированный Lockheed C-130.",ok,1.59,1213.0,46.0,gemini-3.5-flash-lite,google,2026-11-23T03:34:12+00:00
 C11,gemini_lite,civilian,civilian,0.99,Самолёт принадлежит гражданской грузовой авиакомпании Volga-Dnepr.,ok,3.49,1229.0,42.0,gemini-3.5-flash-lite,google,2026-11-23T14:27:33+00:00
 C12,gemini_lite,civilian,civilian,0.99,Двухмоторный турбовинтовой самолет деловой или частной авиации гражданского назначения.,ok,1.85,1241.0,44.0,gemini-3.5-flash-lite,google,2026-11-23T14:27:42+00:00
+C13,gemini_lite,civilian,civilian,0.99,Эрикссон Скайкран — гражданский противопожарный вертолет.,ok,4.27,1229.0,44.0,gemini-3.5-flash-lite,google,2026-12-07T17:16:05+00:00
+C14,gemini_lite,civilian,civilian,0.99,Самолет окрашен в гражданскую ливрею грузовой авиакомпании Atlantic Airlines Cargo.,ok,6.84,1256.0,41.0,gemini-3.5-flash-lite,google,2026-12-07T17:16:33+00:00
 M01,gemini_lite,military,military,1.0,Истребитель F-16 вооружен ракетами и подвесными топливными баками.,ok,3.29,1229.0,47.0,gemini-3.5-flash-lite,google,2026-11-23T00:04:36+00:00
 M02,gemini_lite,military,military,1.0,Это российский многоцелевой истребитель Су-33 корабельного базирования с военными опознавательными знаками.,ok,1.45,1229.0,53.0,gemini-3.5-flash-lite,google,2026-11-23T00:05:28+00:00
 M03,gemini_lite,military,military,1.0,"Изображен ударный вертолет AH-64 Apache, состоящий на вооружении военной авиации.",ok,3.74,1229.0,43.0,gemini-3.5-flash-lite,google,2026-11-23T00:06:01+00:00
@@ -49,3 +56,6 @@ M10,gemini_lite,military,military,0.95,Самолет Ан-124 состоит н
 M11,gemini_lite,military,military,0.99,"Это самолет VC-25 (Air Force One), состоящий на вооружении ВВС США.",ok,4.18,1256.0,46.0,gemini-3.5-flash-lite,google,2026-11-23T00:08:07+00:00
 M12,gemini_lite,military,military,0.99,Это военно-транспортный вертолет Ми-8 советского производства с камуфляжной окраской.,ok,1.89,1229.0,49.0,gemini-3.5-flash-lite,google,2026-11-23T00:08:27+00:00
 M13,gemini_lite,military,military,1.0,На изображении представлен ударный беспилотный летательный аппарат MQ-1 Predator или MQ-9 Reaper.,ok,1.62,1241.0,48.0,gemini-3.5-flash-lite,google,2026-11-23T00:08:42+00:00
+M14,gemini_lite,military,military,0.99,Самолёт с опознавательным знаком 30497 и флагом США принадлежит ВВС.,ok,7.87,1229.0,49.0,gemini-3.5-flash-lite,google,2026-12-07T17:12:29+00:00
+M15,gemini_lite,military,military,1.0,"На фюзеляже видна надпись US AIR FORCE, это беспилотник RQ-4 Global Hawk.",ok,28.61,1251.0,49.0,gemini-3.5-flash-lite,google,2026-12-07T17:14:09+00:00
+M16,gemini_lite,military,military,0.99,Самолёт Boeing C-32 (военная версия Boeing 757) ВВС США.,ok,26.27,1229.0,47.0,gemini-3.5-flash-lite,google,2026-12-07T17:14:56+00:00

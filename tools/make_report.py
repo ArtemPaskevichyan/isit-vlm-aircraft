@@ -210,7 +210,7 @@ def build(pred_path: Path, labels_path: Path, images: Path, out: Path) -> None:
     labels = pd.read_csv(labels_path)
     run_date = datetime.now().strftime("%d.%m.%Y")
     if "ts" in df.columns and df["ts"].notna().any():
-        run_date = str(df["ts"].dropna().iloc[0])[:10]
+        run_date = str(df["ts"].dropna().max())[:10]
 
     n_images = len(labels)
     n_requests = len(df)
@@ -230,6 +230,19 @@ def build(pred_path: Path, labels_path: Path, images: Path, out: Path) -> None:
             + ", ".join(f"`{t}`" for t in traps)
             + ": это случаи, где класс задаётся ливреей и ролью борта, а не силуэтом."
         )
+
+    mil_ids = set(labels.loc[labels["label"] == "military", "id"])
+    mil = df[(df["status"] == "ok") & (df["id"].isin(mil_ids))]
+    mil_scores = []
+    for m in MODEL_ORDER:
+        part = mil[mil["model_key"] == m]
+        mil_scores.append((MODEL_NAMES[m], int((part["pred_label"] == part["true_label"]).sum())))
+    military_sentence = ", ".join(f"{name} — {k}/{len(mil_ids)}" for name, k in mil_scores)
+    mil_clause = (
+        "; все ошибки обеих моделей — только на гражданских бортах в камуфляже (T7)."
+        if all(k == len(mil_ids) for _, k in mil_scores)
+        else "."
+    )
 
     md = f"""# Военный или гражданский летательный аппарат: сравнение двух VLM
 
@@ -346,8 +359,7 @@ Confusion matrix (строки — истинный класс, столбцы �
 ## 7. Выводы
 
 - {trap_sentence}
-- Обе модели уверенно справляются с эталонными случаями и военными бортами
-  (13/13 у обеих), а расходятся только на гражданских бортах в камуфляже.
+- Военные борта распознаны: {military_sentence}{mil_clause}
 - Confidence — самооценка модели, а не калиброванная вероятность: высокие значения
   встречаются и в неверных ответах.
 - Latency измерена на клиенте и включает сеть и очередь на стороне сервиса; это ориентир,

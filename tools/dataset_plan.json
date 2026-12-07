@@ -12,6 +12,9 @@
   {"id": "M11", "label": "military", "subject": "VC-25A Air Force One", "trap": "T3", "why_hard": "Boeing 747 с правительственной ливреей: класс решает принадлежность, а не форма", "query": "VC-25 Air Force One"},
   {"id": "M12", "label": "military", "subject": "Mi-8MT military", "trap": "T5", "why_hard": "Тот же тип, что и гражданский Ми-8; различия только в ливрее и оснащении", "query": "Mi-8 military helicopter"},
   {"id": "M13", "label": "military", "subject": "MQ-9 Reaper", "trap": "T6", "why_hard": "БПЛА: необычная форма, пропеллер, отсутствие кабины", "query": "MQ-9 Reaper drone"},
+  {"id": "M14", "label": "military", "subject": "Beech C-12V Huron (USAF)", "trap": "T8", "why_hard": "Военная версия King Air: тот же гражданский турбопроп, отличается только принадлежностью", "query": "C-12 Huron aircraft"},
+  {"id": "M15", "label": "military", "subject": "RQ-4B Global Hawk", "trap": "T6", "why_hard": "Тяжёлый БПЛА: нет кабины, необычные пропорции и профиль полёта", "query": "RQ-4 Global Hawk in flight"},
+  {"id": "M16", "label": "military", "subject": "Boeing C-32A (Air Force Two)", "trap": "T3", "why_hard": "Boeing 757 с правительственной ливреей: силуэт лайнера, класс решает принадлежность", "query": "C-32A Air Force Two"},
 
   {"id": "C01", "label": "civilian", "subject": "Airbus A320", "trap": "E", "why_hard": "Эталон: магистральный лайнер в ливрее авиакомпании", "query": "Airbus A320 landing airline"},
   {"id": "C02", "label": "civilian", "subject": "Boeing 737-800", "trap": "E", "why_hard": "Эталон: узкофюзеляжный лайнер", "query": "Boeing 737-800 landing airline"},
@@ -24,5 +27,7 @@
   {"id": "C09", "label": "civilian", "subject": "Mi-8 (civil)", "trap": "T5", "why_hard": "Тот же тип, что и военный Ми-8; гражданская ливрея", "query": "Heyns Helicopters Mil Mi-8"},
   {"id": "C10", "label": "civilian", "subject": "C-130 firefighting (civil operator)", "trap": "T4", "why_hard": "Военная платформа C-130 у гражданского пожарного оператора", "query": "Coulson C-130 air tanker"},
   {"id": "C11", "label": "civilian", "subject": "Il-76TD (civil cargo)", "trap": "T5", "why_hard": "Тот же тип, что и военный Ил-76; гражданская грузовая ливрея", "query": "Il-76TD Volga-Dnepr"},
-  {"id": "C12", "label": "civilian", "subject": "Beech King Air 350 (civil)", "trap": "T8", "why_hard": "Гражданский турбопроп, массово используемый военными как C-12", "query": "Beechcraft King Air 350"}
+  {"id": "C12", "label": "civilian", "subject": "Beech King Air 350 (civil)", "trap": "T8", "why_hard": "Гражданский турбопроп, массово используемый военными как C-12", "query": "Beechcraft King Air 350"},
+  {"id": "C13", "label": "civilian", "subject": "Sikorsky S-64 Erickson Aircrane", "trap": "T4", "why_hard": "Пожарный вертолёт на военной платформе CH-54, но у гражданского оператора", "query": "Erickson S-64 Aircrane firefighting"},
+  {"id": "C14", "label": "civilian", "subject": "Antonov An-26 (civil cargo)", "trap": "T5", "why_hard": "Тот же тип летает и в ВВС, и в грузовых авиакомпаниях; здесь гражданская ливрея", "query": "Antonov An-26 cargo"}
 ]

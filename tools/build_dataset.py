@@ -5,7 +5,12 @@ Outputs:
     data/images/{id}_model.jpg  max side 1024, q85 - what we send to the model
     data/labels.csv             ground truth + attribution
     tools/manifest.json         hashes for cache keys
+
+Usage:
+    python tools/build_dataset.py              # rebuild everything
+    python tools/build_dataset.py --only M14 C13  # add/replace selected ids
 """
+import argparse
 import hashlib
 import io
 import json
@@ -20,6 +25,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "data" / "images"
+LABELS = ROOT / "data" / "labels.csv"
+MANIFEST = ROOT / "tools" / "manifest.json"
 SEL = json.loads((ROOT / "tools" / "selection.json").read_text())
 PLAN = {p["id"]: p for p in json.loads((ROOT / "tools" / "dataset_plan.json").read_text())}
 API = "https://commons.wikimedia.org/w/api.php"
@@ -71,12 +78,24 @@ def download(title: str, width: int = 1400) -> Image.Image:
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 
-def main():
+def main(only: list[str] | None = None) -> None:
     IMG.mkdir(parents=True, exist_ok=True)
+    keys = [k for k in SEL if not only or k in only]
+    if only:
+        unknown = sorted(set(only) - set(SEL))
+        if unknown:
+            raise SystemExit(f"not in selection.json: {', '.join(unknown)}")
+
+    old_rows: dict[str, dict] = {}
+    old_manifest: dict[str, dict] = {}
+    if only and LABELS.exists():
+        old_rows = {r["id"]: r for r in pd.read_csv(LABELS).to_dict("records")}
+        old_manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+
     rows, manifest = [], {}
-    for key, title in SEL.items():
+    for key in keys:
         plan = PLAN[key]
-        m = metadata(title)
+        m = metadata(title := SEL[key])
         img = download(title)
         master = IMG / f"{key}.jpg"
         img.save(master, quality=92, optimize=True)
@@ -109,13 +128,17 @@ def main():
         print(f"{key} {plan['label']:8s} {plan['trap']:2s} {model_img.size} {m['license']}")
         time.sleep(2)
 
-    df = pd.DataFrame(rows)
-    df.to_csv(ROOT / "data" / "labels.csv", index=False)
-    (ROOT / "tools" / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    merged = {**old_rows, **{row["id"]: row for row in rows}}
+    ordered = sorted(merged.values(), key=lambda r: (0 if r["id"].startswith("M") else 1, r["id"]))
+    df = pd.DataFrame(ordered, columns=list(rows[0].keys()))
+    df.to_csv(LABELS, index=False)
+    MANIFEST.write_text(json.dumps({**old_manifest, **manifest}, indent=1))
     print(f"\n{len(df)} images -> data/labels.csv")
     print(df["label"].value_counts().to_string())
     print(df["trap"].value_counts().to_string())
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="+", help="ids to add or refresh, keep the rest")
+    main(ap.parse_args().only)
